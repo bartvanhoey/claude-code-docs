@@ -10,7 +10,7 @@ Hooks are callback functions that run your code in response to agent events, lik
 
 * **Block dangerous operations** before they execute, like destructive shell commands or unauthorized file access
 * **Log and audit** tool calls for compliance, debugging, or analytics
-* **Transform inputs and outputs** to sanitize data, inject credentials, or redirect file paths
+* **Transform inputs and outputs** to inject credentials or redirect file paths
 * **Require human approval** for sensitive actions like database writes or API calls
 * **Track session lifecycle** to manage state, clean up resources, or send notifications
 
@@ -320,9 +320,11 @@ These events don't always block with `"block"` set:
 
 * **`Stop`, `SubagentStop`, `TaskCompleted`, and `TeammateIdle`**: these events ignore the option, so the action goes ahead.
 * **`PermissionRequest`**: the block counts only if it arrives before your `canUseTool` callback answers.
-* **`PostToolUse`**: the tool has already run, so Claude receives the failure as feedback.
+* **`PostToolUse`**: the tool has already run, so Claude receives the failure as feedback and still reads the tool's original output.
 
 A callback that exceeds its timeout follows [Hook timeout](#hook-timeout). With `"block"` set, a timeout also blocks `PreCompact` and `Elicitation`.
+
+After a `PostToolUse` timeout, Claude reads the original output with no failure feedback.
 
 #### Startup errors for `onFailure`
 
@@ -885,7 +887,7 @@ When spawning multiple subagents, each one may request permissions separately fo
 
 ### Recursive hook loops with subagents
 
-A `UserPromptSubmit` hook that spawns subagents can create infinite loops if those subagents trigger the same hook. To prevent this:
+A `UserPromptSubmit` hook that spawns subagents can create infinite loops if those subagents trigger the same hook. You can prevent the loop in the following ways:
 
 * Use a shared variable or session state to track whether you're already inside a subagent
 * Scope hooks to only run for the top-level agent session
