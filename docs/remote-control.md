@@ -273,7 +273,9 @@ All traffic travels through the Anthropic API over TLS, the same transport secur
 
 While Remote Control is connected, the session transcript, including your messages, Claude's responses, and tool activity, is stored on Anthropic servers. The stored transcript keeps the conversation in sync across your devices and lets the session reconnect after a network drop. Execution and filesystem access stay on your machine, and stored transcripts are retained under the [Data usage](https://code.claude.com/docs/en/data-usage.md) policy.
 
-To turn Remote Control off entirely, use the [`disableRemoteControl`](https://code.claude.com/docs/en/settings-reference#disableremotecontrol) setting. Organizations with [Zero Data Retention](https://code.claude.com/docs/en/zero-data-retention.md) enabled, or with the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied, can't enable Remote Control.
+### Remote Control availability
+
+Organizations with [Zero Data Retention](https://code.claude.com/docs/en/zero-data-retention.md) enabled can't enable Remote Control. Organizations with the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied can enable it once they have the [unified HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration). To turn Remote Control off, use the [`disableRemoteControl`](https://code.claude.com/docs/en/settings-reference#disableremotecontrol) setting.
 
 ## Trusted Devices
 
@@ -281,12 +283,12 @@ To turn Remote Control off entirely, use the [`disableRemoteControl`](https://co
 >
 > Trusted Devices is available on Pro, Max, Ultra, Team, and Enterprise plans and is off by default. On Team and Enterprise plans, an Owner turns it on for the organization. On Pro, Max, and Ultra plans, you turn on **Require trusted devices** yourself in your settings, on the Cowork or Account page.
 
-Trusted Devices requires a verified device before you can view or steer Remote Control sessions from claude.ai, the Claude mobile apps, or Claude Desktop. The requirement applies to each member of your organization, or you alone on a Pro, Max, or Ultra plan. It ties Remote Control access to a known device and a recent authentication, not just a signed-in account.
+Trusted Devices requires a verified device before you can view or steer Remote Control sessions from claude.ai, the Claude mobile apps, or Claude Desktop. The requirement applies to each member of your organization, or you alone on a Pro, Max, or Ultra plan.
 
 When the setting is on, interacting with a Remote Control session requires both of the following:
 
-* **An enrolled device**: each browser, phone, or desktop app a member uses for Remote Control enrolls its own credential. Enrollment is only offered shortly after a full sign-in, so a device joins the trusted list as part of a real authentication rather than silently in the background.
-* **A recent sign-in**: the member's sign-in must be no more than 18 hours old. Instead of signing in again each day, members confirm presence with Face ID, Touch ID, Windows Hello, or a passkey. This biometric step-up refreshes the session immediately.
+* **An enrolled device**: each browser, phone, or desktop app a member uses for Remote Control enrolls its own credential.
+* **A recent sign-in**: the member's sign-in must be no more than 18 hours old, unless claude.ai accepts a [device-bound sign-in](#device-bound-sign-ins). Instead of signing in again each day, members confirm presence with Face ID, Touch ID, Windows Hello, or a passkey. This biometric step-up refreshes the session immediately.
 
 Biometric checks run on the device through the operating system or browser, the same mechanism as passkey sign-in. Anthropic never receives or stores fingerprints, face data, or any other biometric information. Only the device's public key and basic metadata such as display name, platform, and enrollment time are stored.
 
@@ -306,11 +308,11 @@ The setting applies to every member of the organization and to Remote Control se
 
 **3. Tell members what to expect**
 
-The first time a member views or steers a new Remote Control session from a browser, phone, or desktop app after the setting is enabled, they are prompted to enroll that device. Letting them know ahead of time avoids confusion.
+Members can be prompted to enroll a browser, phone, or desktop app the first time they use it to view or steer a new Remote Control session. Letting them know ahead of time avoids confusion.
 
 ### What members see
 
-Enrollment is a one-time step per device.
+If claude.ai accepts a browser's [device-bound sign-in](#device-bound-sign-ins), the member might not be prompted in that browser.
 
 * **First use on each device**: the member is asked to enroll. If their sign-in is not recent, they sign in first through your normal flow, including SSO if configured, then confirm enrollment.
 * **Day to day**: members with an enrolled device and a recent sign-in see no prompts. When the sign-in ages past 18 hours, the next Remote Control interaction shows a single Face ID, Touch ID, Windows Hello, or passkey prompt.
@@ -318,13 +320,26 @@ Enrollment is a one-time step per device.
 * **No platform authenticator**: in Claude Desktop, members without Face ID, Touch ID, or Windows Hello sign in again when prompted. In a browser, they can sign in again or use a hardware security key they already [added as a passkey](https://claude.ai/settings/account#passkey).
 * **In the terminal**: the machine running Claude Code receives its own credential automatically when the developer signs in to the CLI.
 
+### Device-bound sign-ins
+
+Some browsers, such as Chrome, can tie a sign-in to a key stored on the computer, using Device Bound Session Credentials (DBSC). If claude.ai accepts that key for Trusted Devices, the member might not be prompted to sign in or enroll while the browser keeps proving it has the key:
+
+* **Recent sign-in**: the member can keep working past 18 hours without confirming presence. The key doesn't show who is using the computer.
+* **Enrollment**: the browser can enroll in the background for that sign-in. A browser enrolled this way might not appear in the member's [**Trusted devices** list](#manage-enrolled-devices) or trigger an enrollment email.
+
+To end access for a browser enrolled in the background, the member logs it out from the **Where you're logged in** list in [account settings](https://claude.ai/settings/account).
+
 ### Manage enrolled devices
 
 Members can review and revoke their own devices from account settings.
 
-Open [claude.ai/settings/account](https://claude.ai/settings/account#trusted-devices) and find the **Trusted devices** section to see every enrolled device with its name, platform, and enrollment date. Removing a device revokes its credential immediately, and the device can re-enroll later after a fresh sign-in. Credentials also expire on their own if not renewed, so an unused device drops off the trusted list automatically.
+Open [claude.ai/settings/account](https://claude.ai/settings/account#trusted-devices) and find the **Trusted devices** section to see enrolled devices with their name, platform, and enrollment date. Removing a device revokes its credential immediately, and the device can re-enroll later. Credentials also expire on their own if not renewed, so an unused device drops off the trusted list automatically.
 
-For a lost or stolen device, the member removes it from this page. If the member cannot sign in, an admin can use **Sign out everywhere** in the admin console to revoke every session and enrolled device for that member, after which the member re-enrolls the devices they still hold.
+#### Revoke a lost or stolen device
+
+For a lost or stolen device, the member selects **Log out of all devices** in [account settings](https://claude.ai/settings/account). They then sign in again and remove the device from the **Trusted devices** section if it's still listed.
+
+If the member cannot sign in, an admin can use **Sign out everywhere** in the admin console to revoke every session and enrolled device for that member. The member then re-enrolls the devices they still have.
 
 ## Remote Control vs cloud sessions
 
@@ -486,7 +501,9 @@ A policy blocks Remote Control. Check these causes in order:
 
 * **The error mentions `disableRemoteControl`**: remove the key from your settings files. If it's in [managed settings](https://code.claude.com/docs/en/managed-settings.md), ask your administrator. Changing your sign-in or the organization toggle won't help.
 * **Your claude.ai plan is Pro, Max, or Ultra**: Claude Code is still signed in under a Team or Enterprise organization from an earlier login, so it checks that organization's Remote Control policy. Run `/status` to see which plan and organization your sign-in uses. Run `claude auth logout` then `claude auth login` to sign in again under your current plan.
-* **The message doesn't say to contact your organization admin**: your organization has the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied, which turns Remote Control off. To confirm, run `/status` and look for `HIPAA` on the `Organization configuration` line. An Owner sees the **Remote Control** toggle grayed out in [admin settings](https://claude.ai/admin-settings/claude-code) and can't turn it on. If you have questions about the configuration, ask an Owner, who can contact your organization's Anthropic account team. Before v2.1.267, this case showed "Remote Control isn't available for your organization due to its compliance policy" instead.
+* **The message doesn't say to contact your organization admin**: with the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied, Remote Control is off by default, and an Owner can turn it on once the unified HIPAA configuration is applied. Before v2.1.267, this case showed "Remote Control isn't available for your organization due to its compliance policy" instead.
+  * **To check**: run `/status` and look for `HIPAA` on the `Organization configuration` line
+  * **To turn it on**: ask an Owner to follow [Cloud sessions and Remote Control under the HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration), then restart Claude Code
 * **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what's missing at [**Organization settings > Roles**](https://claude.ai/admin-settings/roles).
 * **An Owner sees a [Zero Data Retention](https://code.claude.com/docs/en/zero-data-retention.md) banner in [admin settings](https://claude.ai/admin-settings/claude-code)**: Remote Control isn't available for your organization, and an Owner can't turn it on.
 * **Otherwise, an Owner hasn't enabled it for your organization**: Remote Control is off by default on Team and Enterprise plans. An Owner can enable it at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code) by turning on the **Remote Control** toggle. This toggle is a server-side organization setting.
@@ -502,7 +519,7 @@ Your organization's policy stopped allowing Remote Control while a session was c
 
 To find one of these sessions again, open your [archived sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md#find-an-archived-session) at claude.ai/code.
 
-Remote Control doesn't reconnect on its own. To turn it back on after your organization allows it again, run `/remote-control` in the session or `claude remote-control` in your shell. Either command fails with [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy) until Claude Code on this machine has fetched the changed policy. An open session fetches it about once an hour. To find out what is blocking Remote Control, match the full text the command prints against that entry.
+Remote Control doesn't reconnect on its own. To turn it back on after your organization allows it again, run `/remote-control` in the session or `claude remote-control` in your shell. Either command can fail with [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy) until Claude Code on this machine has fetched the changed policy. An open session fetches it about once an hour.
 
 ### "Couldn't verify your organization's policy for remote control"
 
