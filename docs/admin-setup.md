@@ -36,7 +36,7 @@ Claude Code connects to Claude through one of several API providers. Your choice
 
 | Provider | Choose this when |
 | :- | :- |
-| Claude for Teams / Enterprise | You want Claude Code and claude.ai under one per-seat subscription with no infrastructure to run. This is the default recommendation. |
+| Claude for Teams / Enterprise | You want Claude Code and claude.ai under one subscription with no infrastructure to run. This is the default recommendation. |
 | Claude Console | You're API-first or want pay-as-you-go billing |
 | Amazon Bedrock | You want to inherit existing AWS compliance controls and billing |
 | Google Cloud's Agent Platform | You want to inherit existing GCP compliance controls and billing |
@@ -136,7 +136,7 @@ None of these controls reach sessions on Amazon Bedrock, Google Cloud's Agent Pl
 * **Git providers page**: see [Connected GitHub accounts](#connected-github-accounts) for the GitHub accounts linked to your organization.
 * **Projects page**: Owners [turn Projects on or off](https://code.claude.com/docs/en/claude-projects.md#turn-projects-on-for-your-organization) for the organization.
 
-Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude's fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Bash sandboxing can limit which hosts those commands reach, but it [isn't a security boundary](https://code.claude.com/docs/en/sandboxing.md#limitations).
+Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude's fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Bash sandboxing can limit which hosts those commands reach, but it [isn't a security boundary](https://code.claude.com/docs/en/sandboxing.md).
 
 For the threat model these controls defend against, see [Security](https://code.claude.com/docs/en/security.md).
 
@@ -200,7 +200,7 @@ The following table shows what each monitoring capability gives you and where it
 | Usage monitoring | OpenTelemetry export of sessions, tools, and tokens | All providers | [Monitoring usage](https://code.claude.com/docs/en/monitoring-usage.md) |
 | Analytics dashboard | Adoption and contribution metrics with a leaderboard on Teams / Enterprise; per-user usage and spend metrics on Console | Teams / Enterprise at [claude.ai/analytics](https://claude.ai/analytics/claude-code), Console at [platform.claude.com/claude-code](https://platform.claude.com/claude-code) | [Analytics](https://code.claude.com/docs/en/analytics.md) |
 | Programmatic reporting | Per-user usage and cost data over an API | [Enterprise Analytics API](https://platform.claude.com/docs/en/api/admin/analytics) for Enterprise, [Claude Code Analytics API](https://platform.claude.com/docs/en/build-with-claude/claude-code-analytics-api) for Console | [Costs](https://code.claude.com/docs/en/costs.md#manage-costs-for-your-organization) |
-| Spend controls | Spend limits and rate limits | [Organization settings](https://claude.ai/admin-settings/usage) for Teams / Enterprise, workspace limits for Console; on third-party clouds, cloud budget controls or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) with per-user [spend limits](https://code.claude.com/docs/en/claude-apps-gateway-spend-limits.md) | [Costs](https://code.claude.com/docs/en/costs.md#manage-costs-for-your-organization) |
+| Spend controls | Spend limits and rate limits | [Organization settings](https://claude.ai/admin-settings/usage) for Teams / Enterprise, organization and workspace limits for Console; on third-party clouds, cloud budget controls or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) with per-user [spend limits](https://code.claude.com/docs/en/claude-apps-gateway-spend-limits.md) | [Costs](https://code.claude.com/docs/en/costs.md#manage-costs-for-your-organization) |
 
 On Teams and Enterprise, per-user usage and spend numbers come from the [spend report](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) in your organization's analytics settings, not the analytics dashboard. Cloud providers expose spend through AWS Cost Explorer, GCP Billing, or Azure Cost Management. For planning enterprise budgets across Claude chat, Claude Code, and Cowork, see the [Claude Enterprise consumption guide](https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide).
 
@@ -212,7 +212,7 @@ On Team, Enterprise, Claude API, and cloud provider plans, Anthropic doesn't tra
 | :- | :- | :- |
 | Data usage policy | What Anthropic collects, how long it's retained, what's never used for training | [Data usage](https://code.claude.com/docs/en/data-usage.md) |
 | Zero Data Retention (ZDR) | Nothing stored after the request completes. Available to qualified accounts on Claude for Enterprise | [Zero data retention](https://code.claude.com/docs/en/zero-data-retention.md) |
-| HIPAA configuration | For Claude for Enterprise organizations that have HIPAA enabled. Some Claude Code (local mode) features are turned off and others are off by default | [Set up Claude Code (local mode) for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup.md) |
+| HIPAA configuration | For Claude for Enterprise organizations that have HIPAA enabled. Some Claude Code features are turned off and others are off by default | [Set up Claude Code for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup.md) |
 | Security architecture | Network model, encryption, authentication, audit trail | [Security](https://code.claude.com/docs/en/security.md) |
 
 If you need request-level audit logging or to route traffic by data sensitivity, we recommend you place a gateway between developers and your provider: a self-hosted [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) records a per-request audit log with IdP identity, or you can use another [LLM gateway](https://code.claude.com/docs/en/llm-gateway). Sessions that go through a gateway aren't eligible for the HIPAA configuration. [Check how developers sign in and connect](https://code.claude.com/docs/en/hipaa-setup.md#check-how-developers-sign-in-and-connect) lists which sign-in and connection methods are. For regulatory requirements and certifications, see [Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance.md).
