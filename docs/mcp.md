@@ -282,7 +282,7 @@ In `/mcp`, including a server's menu there, and in the [`/plugin`](https://code.
 >
 > The discovery cache and its `cached` status require Claude Code v2.1.221 or later.
 
-The discovery cache is off by default unless a gradual rollout has enabled it for your account. Set [`MCP_DISCOVERY_CACHE=1`](https://code.claude.com/docs/en/env-vars) to turn it on, or `0` to keep it off even when the rollout has enabled it. Before v2.1.238, the cache was on by default.
+The discovery cache is off by default unless a gradual rollout has enabled it for your account. Set [`MCP_DISCOVERY_CACHE=1`](https://code.claude.com/docs/en/env-vars) to turn it on, or `0` to opt out of the rollout. To keep one server out of the cache, set the `discoveryCache` field to `false` in that server's configuration. Before v2.1.238, the cache was on by default.
 
 When you select **Disable** or **Clear authentication** from a server's menu in `/mcp`, Claude Code also discards that server's cache entry. **Reconnect** discards it too on a connected or failed server; on a `cached` server, **Reconnect** connects the server now and keeps the entry. The next time Claude Code connects to the server after discarding the entry, it fetches the tool list from the server instead of from the cache.
 
@@ -1625,7 +1625,7 @@ The command stops at the message unless the row says it continues:
 
 ### How connectors reach Claude Code
 
-This table shows how claude.ai connectors reach each kind of session and which settings control them there. The desktop app's WSL sessions have no row because connectors are [still rolling out to them](https://code.claude.com/docs/en/desktop-wsl.md#check-for-the-terminal-and-connectors).
+This table shows how claude.ai connectors reach each kind of session and which settings control them there. For the desktop app's WSL sessions, see [If the terminal or connectors are unavailable](https://code.claude.com/docs/en/desktop-wsl.md#check-for-the-terminal-and-connectors).
 
 | Where the session runs | How connectors arrive | What governs them |
 | :- | :- | :- |
@@ -1854,7 +1854,7 @@ Before v2.1.328, tools also weren't excluded with fetching off.
 
 ### Tools whose input schema the API refuses
 
-If a line in the debug log contains `the API refused this tool's input schema`, it names a tool whose schema the API rejected in a request. Claude Code resends that request with a simpler schema for the tool, so Claude can still call it.
+If a line in the debug log contains `the API refused this tool's input schema`, it names a tool whose schema the API rejected in a request. Claude Code removes some or all of that schema and resends the request, so Claude can still call the tool.
 
 * **If your session fails with a 400 error that names a tool by its position**: follow the steps in [Tool input schema is invalid](https://code.claude.com/docs/en/errors.md#tool-input-schema-is-invalid)
 * **If you maintain the server**: fix the tool's input schema on the server. The log line ends with `The API said:` and the API's reason for rejecting the schema. Validate the arguments the server receives, because Claude's calls might not match your schema
@@ -2039,7 +2039,7 @@ With `deny` rules, normal [resource reads](#use-mcp-resources) from the server a
 
 ### Security scanning for MCP skills
 
-Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For these connectors, a version loads only after it passes the scan:
+Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For the following connectors, a skill version can load only after its scan finishes, and a version that fails the scan is blocked:
 
 * Third-party [Directory](https://claude.ai/directory) connectors you add on claude.ai
 * Custom connectors, while your Enterprise organization keeps security scanning turned on in the [**Policy** tab or page of **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). The setting is named **Plugin security scanning** or **Skill and plugin security scanning**.
@@ -2060,12 +2060,14 @@ With an API key or a Console login, MCP skills are on. They're also on with a [l
 
 You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You can also use them in [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) you start at claude.ai/code or in the Desktop or mobile app.
 
+Skills from claude.ai connectors are rolling out gradually in local Desktop sessions. If you don't have them there yet, use a terminal session.
+
 You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren't supported:
 
 * **Sessions**: `claude -p`, [GitHub Actions](https://code.claude.com/docs/en/github-actions.md), and the Agent SDK
 * **[`claude remote-control` server mode](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session)**: Team and Enterprise plans, Claude Code before v2.1.349, and sessions you didn't start at claude.ai/code or in the Desktop or mobile app
 * **Cloud sessions**: those started with `claude --cloud` or from Slack, [scheduled tasks](https://code.claude.com/docs/en/routines.md), [claude.ai project](https://code.claude.com/docs/en/claude-projects.md) threads, and [self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments)
-* **Servers in the Desktop app**: claude.ai connectors outside cloud sessions, Desktop extensions, and servers from [`claude_desktop_config.json`](https://code.claude.com/docs/en/desktop#mcp-servers-from-the-claude-desktop-chat-app)
+* **Servers in the Desktop app**: claude.ai connectors in [SSH](https://code.claude.com/docs/en/desktop-ssh.md) and [WSL](https://code.claude.com/docs/en/desktop-wsl.md) sessions, Desktop extensions, and servers from [`claude_desktop_config.json`](https://code.claude.com/docs/en/desktop#mcp-servers-from-the-claude-desktop-chat-app)
 * **Connections**: a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`. On a cloud provider, see the [endpoint requirement](#mcp-skills-on-cloud-providers) instead.
 * **Compliance settings**: organizations with a setting such as [HIPAA](https://code.claude.com/docs/en/hipaa-setup.md) or [zero data retention](https://code.claude.com/docs/en/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek). On a cloud provider, [your administrator decides](#mcp-skills-on-cloud-providers) instead.
 

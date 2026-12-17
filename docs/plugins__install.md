@@ -143,7 +143,7 @@ Pick the tab for where you run Claude Code.
 
 ### Choose an install scope
 
-A plugin's install scope decides who gets the plugin and which settings file records it as enabled:
+You can enable a plugin for yourself, for everyone in a repository, or for yourself in one repository. Each scope records the plugin in its own settings file:
 
 * **User scope**: the plugin is enabled for you in every project on this machine. The entry goes in `enabledPlugins` in `~/.claude/settings.json`.
 * **Project scope**: the plugin is enabled for everyone who works in this repository. The entry goes in `.claude/settings.json`, which you commit. Committing that entry turns the plugin on for your collaborators but doesn't download it to their machines. Each collaborator also runs `claude plugin install <name>@<marketplace> --scope project` once per clone; see [Enabled in project settings but not installed](https://code.claude.com/docs/en/plugins/loading.md#enabled-in-project-settings-but-not-installed).
