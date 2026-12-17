@@ -814,7 +814,7 @@ On the main conversation's model, a [subagent](https://code.claude.com/docs/en/s
 
 #### Check the effort level you set
 
-The effort slider appears in `/model` when a supported model is selected. A level in the session header, for example "with low effort", comes from your effort setting, even if Claude is [still working at the old level](#when-a-new-effort-level-starts). At startup and when you change it, the footer also briefly shows the level set for your session.
+The effort slider appears in `/model` when a supported model is selected. A level in the session header, for example "with low effort", comes from your effort setting or the model's default. When you change the level, the footer also briefly shows it, though Claude might [still be working at the old level](#when-a-new-effort-level-starts).
 
 #### When a new effort level starts
 
@@ -1195,9 +1195,7 @@ When you pin a model on a third-party provider, its row in the `/model` picker s
 
 When a row shows the model's name, its default description includes the pinned ID.
 
-Claude Code may also not recognize which features a pinned model supports. You can set the display name and description yourself and declare capabilities with companion environment variables for each pinned model.
-
-These variables take effect on third-party providers such as Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry. The `_NAME` and `_DESCRIPTION` variables also take effect when `ANTHROPIC_BASE_URL` points to an [LLM gateway](https://code.claude.com/docs/en/llm-gateway). They have no effect when connecting directly to `api.anthropic.com`.
+You can set the display name and description yourself and declare capabilities with companion environment variables for each pinned model. These variables take effect on third-party providers such as Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry. The `_NAME` and `_DESCRIPTION` variables also take effect when `ANTHROPIC_BASE_URL` points to an [LLM gateway](https://code.claude.com/docs/en/llm-gateway).
 
 | Environment variable | Description |
 | - | - |

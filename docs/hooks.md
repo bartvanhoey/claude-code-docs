@@ -3056,7 +3056,7 @@ This example shows a Stop input with one in-flight shell task and one recurring 
 | Field | Description |
 | :- | :- |
 | `decision` | `"block"` prevents Claude from stopping. Omit to allow Claude to stop |
-| `reason` | Required when `decision` is `"block"`. Tells Claude why it should continue |
+| `reason` | Tells Claude why it should continue |
 | `hookSpecificOutput.additionalContext` | Non-error feedback for Claude. The conversation continues so Claude can act on it |
 
 A hook that blocks by exiting 2 routes the same way as `reason`: Claude receives the stderr message as the explanation for why it should continue.
@@ -3064,7 +3064,7 @@ A hook that blocks by exiting 2 routes the same way as `reason`: Claude receives
 ```json theme={null}
 {
   "decision": "block",
-  "reason": "Must be provided when Claude is blocked from stopping"
+  "reason": "The tests still fail. Fix them before you stop."
 }
 ```
 
@@ -3222,8 +3222,6 @@ exit 0
 
 Runs when a configuration file changes during a session. Use this to audit settings changes or [block the reload that follows](#configchange-decision-control).
 
-Claude Code runs ConfigChange hooks when a settings file, a managed policy file, or a skill file changes. For managed policy, it runs them only when `managed-settings.json` or a file in `managed-settings.d/` changes.
-
 The matcher filters on the configuration source:
 
 | Matcher | When it fires |
@@ -3232,7 +3230,7 @@ The matcher filters on the configuration source:
 | `project_settings` | `.claude/settings.json` changes |
 | `local_settings` | `.claude/settings.local.json` changes |
 | `policy_settings` | `managed-settings.json` or a file in `managed-settings.d/` changes |
-| `skills` | A skill file in `.claude/skills/` changes |
+| `skills` | A Markdown file in your user or project `.claude/skills/`, `.claude/commands/`, or `.claude/agents/` folder changes |
 
 Changes such as these take effect without running the hooks:
 
@@ -3540,7 +3538,9 @@ When a subagent or a workflow agent finishes, Claude Code keeps the worktree you
 
 When `claude remote-control` cleans up a worktree, expect your hook to run without a prompt. If you ask Claude to remove a hook-created worktree, expect `ExitWorktree` to refuse unless Claude passes [`discard_changes: true`](https://code.claude.com/docs/en/agent-sdk/typescript#exitworktree).
 
-Claude Code uses git to look for changed or untracked files, so it finds none in a worktree that isn't a git checkout or inside one, even when the directory holds uncommitted work. Check for that work in your WorktreeRemove hook before it deletes anything.
+> [!WARNING]
+>
+> Before your hook deletes the directory, have it check for uncommitted work and for a disk mounted inside. Claude Code looks for changes with git, so if the worktree isn't in a git checkout, it doesn't see your uncommitted work. `rm -rf` also deletes the files on a mounted disk.
 
 For git-based worktrees, Claude Code handles cleanup automatically with `git worktree remove`. If you configured a WorktreeCreate hook, pair it with a WorktreeRemove hook to control cleanup:
 
@@ -3554,25 +3554,6 @@ For git-based worktrees, Claude Code handles cleanup automatically with `git wor
 Claude Code never deletes a branch belonging to a hook-created worktree, because it only knows the path your WorktreeCreate hook returned. If your WorktreeCreate hook creates a branch, delete it in your WorktreeRemove hook. Claude Code discards a WorktreeRemove hook's [JSON output fields](#json-output), such as `systemMessage` and `continue`.
 
 For a background-session delete, Claude Code verifies the stored worktree path before running the hook, refusing a path that is a symlink or passes through one below the repository root. On that route, the hook runs for a worktree that still contains files only when you confirm the delete in [agent view](https://code.claude.com/docs/en/agent-view.md#what-deleting-a-session-removes). For such a worktree, [`claude rm`](https://code.claude.com/docs/en/agent-view#manage-sessions-from-the-shell) keeps the session and worktree instead.
-
-Claude Code passes the path returned by WorktreeCreate as `worktree_path` in the hook input. This example reads that path and removes the directory:
-
-```json theme={null}
-{
-  "hooks": {
-    "WorktreeRemove": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash -c 'p=$(jq -er .worktree_path) && rm -rf -- \"$p\"'"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
 
 #### WorktreeRemove input
 
@@ -4222,7 +4203,7 @@ Events that support all five hook types (`command`, `http`, `mcp_tool`, `prompt`
 * `UserPromptExpansion`
 * `UserPromptSubmit`
 
-`PermissionRequest` supports `command`, `http`, `mcp_tool`, and `prompt` hooks but not `agent` hooks. If you configure an agent hook on this event, Claude Code skips it and the permission flow proceeds unchanged. To allow or deny from a hook, return the [decision object](#permissionrequest-decision-control) from a command or HTTP hook.
+`PermissionRequest` supports `command`, `http`, `mcp_tool`, and `prompt` hooks. If you configure an agent hook on this event, Claude Code skips it and the permission flow proceeds unchanged. To allow or deny from a hook, return the [decision object](#permissionrequest-decision-control) from a command, HTTP, or MCP tool hook.
 
 Events that support `command`, `http`, and `mcp_tool` hooks but not `prompt` or `agent`:
 

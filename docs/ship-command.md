@@ -79,7 +79,7 @@ To let `/ship` open pull requests, sign in to your host once:
 >
 > If you see a **Sign in to Bitbucket** dialog instead, create the token that it describes and paste it there.
 >
-> On bitbucket.org and Azure DevOps, Claude can skip teammates' comments until you [allow them](#add-a-reviewer-or-a-review-bot).
+> On bitbucket.org and Azure DevOps, Claude can skip teammates' comments. In a private repository, you can [allow them](#add-a-reviewer-or-a-review-bot).
 
 ### Connect a self-hosted server
 
