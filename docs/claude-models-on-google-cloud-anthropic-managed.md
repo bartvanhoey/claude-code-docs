@@ -14,7 +14,7 @@ agent:
 
 > Configure Claude Code to use the Claude API that Anthropic runs through your Google Cloud project, with Google Cloud credentials, IAM, and Marketplace billing.
 
-Claude Models on Google Cloud (Anthropic managed) is the Claude API, run by Anthropic and reached through your Google Cloud project. To use it from Claude Code, sign in to Google Cloud and set three environment variables.
+Claude Models on Google Cloud (Anthropic managed) is the Claude API, run by Anthropic and reached through your Google Cloud project. To use it from Claude Code, sign in to Google Cloud and set three environment variables. To use it in the **Code** tab of the Claude Desktop app, follow the [Claude Desktop setup guide](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed).
 
 > [!NOTE]
 >
