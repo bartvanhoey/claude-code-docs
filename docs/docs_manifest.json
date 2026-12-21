@@ -1419,8 +1419,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-21T00:19:00.445516",
-    "fetch_duration_seconds": 146.186153,
+    "last_fetch_completed": "2026-12-21T10:00:47.405760",
+    "fetch_duration_seconds": 129.594321,
     "total_pages_discovered": 236,
     "pages_fetched_successfully": 237,
     "pages_failed": 0,
@@ -1430,7 +1430,7 @@
     "total_files": 236,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-21T00:19:00.445541",
+  "last_updated": "2026-12-21T10:00:47.405789",
   "base_url": "https://raw.githubusercontent.com/bartvanhoey/claude-code-docs/main/docs/",
   "github_repository": "bartvanhoey/claude-code-docs",
   "github_ref": "main",
