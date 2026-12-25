@@ -1102,8 +1102,8 @@
     "remote-control.md": {
       "original_url": "https://code.claude.com/docs/en/remote-control",
       "original_md_url": "https://code.claude.com/docs/en/remote-control.md",
-      "hash": "644da9a8bdc86123489ee121fb406e952f2c596355455f9e4fb7dc6f2c1a56f3",
-      "last_updated": "2026-12-23T18:34:30.137273"
+      "hash": "94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e",
+      "last_updated": "2026-12-25T01:01:43.099402"
     },
     "routines.md": {
       "original_url": "https://code.claude.com/docs/en/routines",
@@ -1419,8 +1419,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-24T18:13:07.613149",
-    "fetch_duration_seconds": 125.589654,
+    "last_fetch_completed": "2026-12-25T01:02:10.759527",
+    "fetch_duration_seconds": 125.444874,
     "total_pages_discovered": 236,
     "pages_fetched_successfully": 237,
     "pages_failed": 0,
@@ -1430,7 +1430,7 @@
     "total_files": 236,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-24T18:13:07.613178",
+  "last_updated": "2026-12-25T01:02:10.759564",
   "base_url": "https://raw.githubusercontent.com/bartvanhoey/claude-code-docs/main/docs/",
   "github_repository": "bartvanhoey/claude-code-docs",
   "github_ref": "main",
