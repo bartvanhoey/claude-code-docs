@@ -237,7 +237,7 @@ The following table shows where common changes belong:
 | Give Claude project context and conventions | `CLAUDE.md` | project or global | [Memory](https://code.claude.com/docs/en/memory.md) |
 | Allow or block specific tool calls | `settings.json` `permissions` or `hooks` | project or global | [Permissions](https://code.claude.com/docs/en/permissions.md), [Hooks](https://code.claude.com/docs/en/hooks.md) |
 | Run a script before or after tool calls | `settings.json` `hooks` | project or global | [Hooks](https://code.claude.com/docs/en/hooks.md) |
-| Set environment variables for the session | `settings.json` `env` | project or global | [Settings](https://code.claude.com/docs/en/settings-reference.md#all-settings) |
+| Set environment variables for the session | `settings.json` `env` | project or global | [Settings](https://code.claude.com/docs/en/settings-reference.md#env) |
 | Keep personal overrides out of git | `settings.local.json` | project only | [Settings scopes](https://code.claude.com/docs/en/settings.md#where-settings-live) |
 | Add a prompt or capability you invoke with `/name` | `skills/<name>/SKILL.md` | project or global | [Skills](https://code.claude.com/docs/en/skills.md) |
 | Define a specialized subagent with its own tools | `agents/*.md` | project or global | [Subagents](https://code.claude.com/docs/en/sub-agents.md) |
@@ -412,7 +412,10 @@ Transcripts and history are not encrypted at rest. OS file permissions are the o
 
 * Lower `cleanupPeriodDays` to shorten how long Claude Code keeps transcripts
 * Set [`desktopSessionCleanupPeriodDays`](https://code.claude.com/docs/en/settings-reference#desktopsessioncleanupperioddays) to give Claude Desktop and Cowork transcripts an age limit too
-* Set the [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](https://code.claude.com/docs/en/env-vars) environment variable to skip writing transcripts and prompt history in any mode. In non-interactive mode, you can instead pass `--no-session-persistence` alongside `-p`, or set `persistSession: false` in the TypeScript Agent SDK; the Python SDK has no equivalent option.
+* Skip writing transcripts with one of these options. With any of them, some session files are still saved to disk, such as [debug logs](#cleaned-up-automatically) while debug logging is on.
+  * **Interactive, `-p`, or Agent SDK session**: set the [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](https://code.claude.com/docs/en/env-vars) environment variable, which also skips prompt history
+  * **`-p` session**: pass the `--no-session-persistence` flag
+  * **TypeScript Agent SDK**: set the `persistSession` option to `false`
 * Use [permission rules](https://code.claude.com/docs/en/permissions.md) to deny reads of credential files
 
 ### Clear local data

@@ -27,7 +27,7 @@ On the Anthropic API, fast mode is supported on Fable 5.2, Opus 5.5, and Opus 5.
 > Fast mode for Opus 4.8 was deprecated on October 30, 2026, and removed on November 30, 2026. If Opus 4.8 is still your model with fast mode on, the API rejects your requests. Switch to Opus 5.5 or turn fast mode off in your session:
 >
 > * **To keep fast mode**: run [`/model claude-opus-5-5`](https://code.claude.com/docs/en/model-config#setting-your-model) to switch to Opus 5.5, which requires Claude Code v2.1.280 or later. If a new session still starts on Opus 4.8, see [A new session starts on a different model than you picked](https://code.claude.com/docs/en/model-config.md#a-new-session-starts-on-a-different-model-than-you-picked).
-> * **To stay on Opus 4.8 at standard speed**: run [`/fast off`](https://code.claude.com/docs/en/commands)
+> * **To stay on Opus 4.8 at standard speed**: run [`/fast off`](https://code.claude.com/docs/en/commands#all-commands)
 
 ## Toggle fast mode
 
@@ -61,7 +61,13 @@ When you disable fast mode with `/fast` again, you remain on your current model.
 
 ### Toggle fast mode while Claude is working
 
-You can run `/fast` while Claude is working, and the speed change takes effect from your next turn. If turning fast mode on also switches your model, Claude Code uses the new model from its next request in the running turn.
+You can turn fast mode off or on with `/fast` while Claude is working:
+
+* **Off**: the running turn and any running [subagents](https://code.claude.com/docs/en/sub-agents.md) or [in-process teammates](https://code.claude.com/docs/en/agent-teams.md#choose-a-display-mode) use standard speed from their next request to the model. Before v2.1.354, the running turn and its subagents could finish in fast mode.
+* **On**: if the running turn started at standard speed, fast mode takes effect from your next turn.
+* **Back on**: when you turn fast mode back on during a turn that started in fast mode, that turn returns to fast mode from its next request.
+
+If Claude Code also [switches your model](#toggle-fast-mode) when you turn fast mode on, it uses the new model from its next request in the running turn.
 
 ### Switch models while fast mode is on
 
@@ -109,7 +115,7 @@ Fast mode pricing is flat across the full 1M token context window. For the stand
 
 ### See where fast mode spend appears
 
-You see fast mode spend in a different place depending on how you signed in, so first run [`/status`](https://code.claude.com/docs/en/commands) to check. If it shows a `Login method` row such as `Claude Max account`, you signed in with a Claude subscription. If it shows an `API key` row instead, your requests bill to a Claude Console organization.
+You see fast mode spend in a different place depending on how you signed in, so first run [`/status`](https://code.claude.com/docs/en/commands#all-commands) to check. If it shows a `Login method` row such as `Claude Max account`, you signed in with a Claude subscription. If it shows an `API key` row instead, your requests bill to a Claude Console organization.
 
 * **Pro, Max, and Ultra**: you pay for fast mode from your usage credits. Go to [**Settings > Usage**](https://claude.ai/settings/usage) on claude.ai, where the **Usage credits** section shows how much you've spent in usage credits this month. That figure includes fast mode but doesn't break it out separately.
 * **Team and Enterprise**: your organization pays for your fast mode usage from its usage credits. To see your own usage-credits spend, run [`/usage`](https://code.claude.com/docs/en/costs#check-your-usage-credits-spend). For where your organization sees that spend, see [Claude for Teams and Enterprise](https://code.claude.com/docs/en/costs.md#claude-for-teams-and-enterprise).
